@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[BUSINESS NAME] | Professional Services in [CITY]</title>
+    <meta name="description" content="Trusted [CITY] business with [YEARS] years experience. Call now for free estimate!">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #1e40af;
+            --trust-blue: #1d4ed8;
+            --light-blue: #dbeafe;
+            --cta-orange: #ea580c;
+            --cta-red: #dc2626;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gray: #64748b;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+        
+        /* HEADER */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            z-index: 1000;
+            padding: 0.75rem 0;
+        }
+        
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+        
+        .header-phone {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+        
+        .header-phone svg {
+            width: 24px;
+            height: 24px;
+        }
+        
+        .cta-button {
+            background: linear-gradient(135deg, var(--cta-orange), var(--cta-red));
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: inline-block;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(234, 88, 12, 0.4);
+        }
+        
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.85)),
+                        url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=1920&q=80') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 1.5rem 80px;
+            margin-top: 60px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+        }
+        
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 800;
+            color: white;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+        
+        .hero-subhead {
+            font-size: clamp(1.25rem, 3vw, 1.5rem);
+            color: #cbd5e1;
+            margin-bottom: 2rem;
+        }
+        
+        .hero-phone {
+            font-size: clamp(2.5rem, 7vw, 4rem);
+            font-weight: 800;
+            color: #fbbf24;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 1.5rem;
+            transition: color 0.2s;
+        }
+        
+        .hero-phone:hover {
+            color: #fcd34d;
+        }
+        
+        .hero-cta {
+            background: linear-gradient(135deg, var(--cta-orange), var(--cta-red));
+            color: white;
+            padding: 1.25rem 3rem;
+            border-radius: 12px;
+            font-size: 1.25rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-block;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .hero-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(234, 88, 12, 0.5);
+        }
+        
+        .trust-badges {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+        }
+        
+        .trust-badge {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 0.75rem 1.25rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: white;
+            font-weight: 600;
+        }
+        
+        .trust-badge .stars {
+            color: #fbbf24;
+        }
+        
+        .google-rating {
+            background: linear-gradient(135deg, #4285f4, #0f9d58);
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: white;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .google-rating .stars {
+            color: #fbbf24;
+            font-size: 1.25rem;
+        }
+        
+        /* URGENCY BAR */
+        .urgency-bar {
+            background: linear-gradient(90deg, var(--cta-orange), var(--cta-red));
+            color: white;
+            text-align: center;
+            padding: 1rem 1.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        .urgency-bar strong {
+            font-size: 1.2rem;
+        }
+        
+        /* SERVICES */
+        .services {
+            padding: 5rem 1.5rem;
+            background: var(--light);
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: clamp(2rem, 4vw, 2.75rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: var(--gray);
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .services-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-8px);
+        }
+        
+        .service-img {
+            height: 200px;
+            background: var(--light-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+        
+        .service-content {
+            padding: 1.5rem;
+        }
+        
+        .service-content h3 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: var(--primary-blue);
+        }
+        
+        .service-content p {
+            color: var(--gray);
+        }
+        
+        /* BEFORE/AFTER */
+        .before-after {
+            padding: 5rem 1.5rem;
+            background: white;
+        }
+        
+        .comparison-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        @media (max-width: 768px) {
+            .comparison-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .site-preview {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+        
+        .site-preview img {
+            width: 100%;
+            display: block;
+        }
+        
+        .site-preview-label {
+            background: #fee2e2;
+            color: #dc2626;
+            padding: 0.5rem 1rem;
+            font-weight: 700;
+            text-align: center;
+        }
+        
+        .site-preview.new .site-preview-label {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+        
+        .comparison-text {
+            text-align: center;
+        }
+        
+        .comparison-text h3 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        
+        .comparison-text p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+        }
+        
+        .vs-badge {
+            display: inline-block;
+            background: var(--dark);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.25rem;
+            margin: 0 auto 1.5rem;
+        }
+        
+        /* PORTFOLIO */
+        .portfolio {
+            padding: 5rem 1.5rem;
+            background: var(--light);
+        }
+        
+        .portfolio-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .portfolio-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .portfolio-item {
+            aspect-ratio: 4/3;
+            background: var(--light-blue);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--gray);
+            transition: transform 0.3s;
+        }
+        
+        .portfolio-item:hover {
+            transform: scale(1.03);
+        }
+        
+        /* WHY CHOOSE US */
+        .why-choose {
+            padding: 5rem 1.5rem;
+            background: white;
+        }
+        
+        .benefits-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+        
+        @media (max-width: 992px) {
+            .benefits-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .benefit-card {
+            text-align: center;
+            padding: 2rem 1.5rem;
+        }
+        
+        .benefit-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--light-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+        }
+        
+        .benefit-card h3 {
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: var(--dark);
+        }
+        
+        .benefit-card p {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+        
+        /* REVIEWS */
+        .reviews {
+            padding: 5rem 1.5rem;
+            background: linear-gradient(135deg, var(--primary-blue), var(--trust-blue));
+        }
+        
+        .reviews .section-title,
+        .reviews .section-subtitle {
+            color: white;
+        }
+        
+        .reviews .section-subtitle {
+            color: rgba(255,255,255,0.8);
+        }
+        
+        .reviews-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .review-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+        
+        .review-stars {
+            color: #fbbf24;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+        
+        .review-text {
+            font-size: 1.05rem;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+        
+        .review-author {
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+        
+        /* CONTACT */
+        .contact {
+            padding: 5rem 1.5rem;
+            background: var(--light);
+        }
+        
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+        }
+        
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--cta-orange), var(--cta-red));
+            color: white;
+            padding: 1.25rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(234, 88, 12, 0.4);
+        }
+        
+        /* MAP */
+        .map-section {
+            padding: 0;
+            background: var(--dark);
+        }
+        
+        .map-placeholder {
+            height: 400px;
+            background: linear-gradient(135deg, #1e293b, #334155);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255,255,255,0.5);
+            font-size: 1.25rem;
+        }
+        
+        /* FOOTER */
+        .footer {
+            background: var(--dark);
+            color: rgba(255,255,255,0.7);
+            padding: 3rem 1.5rem;
+            text-align: center;
+        }
+        
+        .footer-inner {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .footer h2 {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-info div {
+            font-size: 0.95rem;
+        }
+        
+        .footer-info strong {
+            color: white;
+        }
+        
+        .footer-license {
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+        
+        /* MOBILE OPTIMIZATIONS */
+        @media (max-width: 768px) {
+            .header-inner {
+                flex-wrap: wrap;
+                gap: 0.75rem;
+            }
+            
+            .header-phone {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+                padding-top: 0.5rem;
+                border-top: 1px solid #e2e8f0;
+                margin-top: 0.5rem;
+            }
+            
+            .cta-button {
+                padding: 0.6rem 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .urgency-bar {
+                font-size: 0.95rem;
+                padding: 0.75rem 1rem;
+            }
+            
+            .services, .portfolio, .why-choose, .reviews, .contact {
+                padding: 3rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-inner">
+            <a href="#" class="logo">[BUSINESS NAME]</a>
+            <a href="tel:[PHONE]" class="header-phone">
+                <svg fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/></svg>
+                [PHONE]
+            </a>
+            <a href="#contact" class="cta-button">Get Free Estimate</a>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="google-rating">
+                <span class="stars">★★★★★</span>
+                <span>4.8 Stars on Google</span>
+            </div>
+            <h1>Professional [SERVICE] Services in [CITY]</h1>
+            <p class="hero-subhead">Trusted by [REVIEW COUNT]+ happy customers. [YEARS] years of experience delivering exceptional results.</p>
+            <a href="tel:[PHONE]" class="hero-phone">[PHONE]</a>
+            <a href="#contact" class="hero-cta">Get Free Estimate</a>
+            <div class="trust-badges">
+                <div class="trust-badge">
+                    <span class="stars">★★★★★</span>
+                    <span>4.8 Google Rating</span>
+                </div>
+                <div class="trust-badge">
+                    <span>🏆</span>
+                    <span>[YEARS] Years in Business</span>
+                </div>
+                <div class="trust-badge">
+                    <span>✓</span>
+                    <span>[REVIEW_COUNT]+ Jobs Completed</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- URGENCY BAR -->
+    <div class="urgency-bar">
+        <strong>⚠️ Booking 2 weeks out</strong> — Call now to reserve your spot!
+    </div>
+
+    <!-- SERVICES -->
+    <section class="services">
+        <h2 class="section-title">Our Services</h2>
+        <p class="section-subtitle">Professional solutions tailored to your needs</p>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-img">🔧</div>
+                <div class="service-content">
+                    <h3>Service One</h3>
+                    <p>Professional [SERVICE] solutions with guaranteed results. Fast, reliable, and affordable.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-img">⚡</div>
+                <div class="service-content">
+                    <h3>Service Two</h3>
+                    <p>Expert craftsmanship you can trust. We treat your property like it's our own.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-img">🏠</div>
+                <div class="service-content">
+                    <h3>Service Three</h3>
+                    <p>Residential and commercial solutions. No job too big or too small.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-img">✨</div>
+                <div class="service-content">
+                    <h3>Service Four</h3>
+                    <p>Quality guaranteed. Fully licensed and insured for your peace of mind.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BEFORE/AFTER -->
+    <section class="before-after">
+        <h2 class="section-title">See the Difference</h2>
+        <p class="section-subtitle">From basic to breathtaking — upgrade your online presence</p>
+        <div class="comparison-container">
+            <div class="site-preview">
+                <div class="site-preview-label">❌ OLD BASIC WEBSITE</div>
+                <div style="background: #f1f5f9; padding: 3rem 2rem; text-align: center;">
+                    <div style="background: #cbd5e1; height: 30px; width: 60%; margin: 0 auto 1rem; border-radius: 4px;"></div>
+                    <div style="background: #e2e8f0; height: 15px; width: 80%; margin: 0 auto 0.5rem; border-radius: 4px;"></div>
+                    <div style="background: #e2e8f0; height: 15px; width: 70%; margin: 0 auto 0.5rem; border-radius: 4px;"></div>
+                    <div style="background: #e2e8f0; height: 15px; width: 75%; margin: 0 auto 2rem; border-radius: 4px;"></div>
+                    <div style="background: #94a3b8; color: white; padding: 0.75rem 2rem; display: inline-block; border-radius: 4px;">Call Now</div>
+                </div>
+            </div>
+            <div class="vs-badge">VS</div>
+            <div class="site-preview new">
+                <div class="site-preview-label">✅ NEW PREMIUM WEBSITE</div>
+                <div style="background: linear-gradient(135deg, #1e40af, #1d4ed8); padding: 2rem; text-align: center;">
+                    <div style="background: white; height: 40px; width: 50%; margin: 0 auto 1.5rem; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #1e40af;">LOGO</div>
+                    <div style="background: rgba(255,255,255,0.9); height: 20px; width: 90%; margin: 0 auto 0.75rem; border-radius: 4px;"></div>
+                    <div style="background: rgba(255,255,255,0.9); height: 20px; width: 75%; margin: 0 auto 1.5rem; border-radius: 4px;"></div>
+                    <div style="background: #fbbf24; color: #0f172a; padding: 1rem 2.5rem; display: inline-block; border-radius: 8px; font-weight: 700;">GET FREE ESTIMATE</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section class="portfolio">
+        <h2 class="section-title">Our Recent Work</h2>
+        <p class="section-subtitle">Quality craftsmanship on every project</p>
+        <div class="portfolio-grid">
+            <div class="portfolio-item">📷 Project 1</div>
+            <div class="portfolio-item">📷 Project 2</div>
+            <div class="portfolio-item">📷 Project 3</div>
+            <div class="portfolio-item">📷 Project 4</div>
+            <div class="portfolio-item">📷 Project 5</div>
+            <div class="portfolio-item">📷 Project 6</div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section class="why-choose">
+        <h2 class="section-title">Why Choose Us</h2>
+        <p class="section-subtitle">Experience the difference of working with true professionals</p>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon">⭐</div>
+                <h3>4.8 Star Rating</h3>
+                <p>Highest rated in [CITY] with [REVIEW_COUNT]+ verified reviews</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">🛡️</div>
+                <h3>Licensed & Insured</h3>
+                <p>Fully protected with comprehensive coverage</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">⏱️</div>
+                <h3>On-Time, Every Time</h3>
+                <p>We show up when we say we will</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">💰</div>
+                <h3>Upfront Pricing</h3>
+                <p>No hidden fees or surprise charges</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="reviews">
+        <h2 class="section-title">What Our Customers Say</h2>
+        <p class="section-subtitle">Real reviews from real [CITY] residents</p>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"Called at 7am, they were at my house by 9. Fixed our issue in under an hour. Fair price too. Would definitely use them again."</p>
+                <p class="review-author">— Mark T., [CITY]</p>
+            </div>
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"Best in the area, hands down. Professional, clean, and they really know their stuff. Explained everything before starting."</p>
+                <p class="review-author">— Jennifer R., [CITY]</p>
+            </div>
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"We've used them three times now. Always consistent quality work at a fair price. They've earned our business for life."</p>
+                <p class="review-author">— Dave K., [CITY]</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">Get Your Free Estimate</h2>
+        <p class="section-subtitle">Call us now or fill out the form below</p>
+        <div class="contact-container">
+            <form>
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" name="name" placeholder="John Smith" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="(555) 123-4567" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">How Can We Help?</label>
+                    <textarea id="message" name="message" placeholder="Tell us about your project..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Request Free Estimate</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- MAP -->
+    <section class="map-section">
+        <div class="map-placeholder">
+            📍 Google Maps Embed — [CITY] Service Area
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <h2>[BUSINESS NAME]</h2>
+            <div class="footer-info">
+                <div><strong>📞</strong> [PHONE]</div>
+                <div><strong>📍</strong> Serving [CITY] & Surrounding Areas</div>
+                <div><strong>🕐</strong> Mon-Fri: 7am - 6pm</div>
+            </div>
+            <p class="footer-license">License #: [LICENSE_NUMBER] | © 2024 [BUSINESS NAME]. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
